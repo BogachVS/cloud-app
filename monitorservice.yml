@@ -1,0 +1,13 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: cloud-app-monitor
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app: cloud-app
+  endpoints:
+    - port: http
+      path: /actuator/prometheus
+      interval: 15s
